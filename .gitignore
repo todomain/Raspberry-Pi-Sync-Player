@@ -1,0 +1,18 @@
+# Videos for your own show (the test videos are kept)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+!test-video/*.mp4
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db

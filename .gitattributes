@@ -1,0 +1,3 @@
+# Keep Linux line endings on every system: the files are copied to Raspberry Pi.
+* text=auto eol=lf
+*.mp4 binary
