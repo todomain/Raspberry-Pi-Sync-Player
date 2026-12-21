@@ -5,14 +5,16 @@
 # 2. Put each screen's video in the folder, named after the screen:
 #      screen1.mp4 on the Pi for screen 1, screen2.mp4 on screen 2, and so on.
 #    All videos must have the same length and the same frame rate.
-# 3. On every Pi, open a terminal in this folder and run:   sudo ./install.sh
+# 3. On every Pi, open a terminal in this folder and run:  sudo bash install.sh
+#    (This works even when the folder was copied from Windows, because
+#    the file may lose its "executable" mark there.)
 #
 # The Pi with screen1.mp4 is the host. It starts all the other screens.
 # After the install the show starts by itself every time the Pis are powered on.
 set -euo pipefail
 
 if [ "$(id -u)" -ne 0 ]; then
-    echo "Please run it with sudo:   sudo ./install.sh"
+    echo "Please run it with sudo:   sudo bash install.sh"
     exit 1
 fi
 
@@ -22,7 +24,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 USER_NAME="${SUDO_USER:-pi}"
 if ! id "$USER_NAME" >/dev/null 2>&1; then
     echo "User '$USER_NAME' does not exist."
-    echo "Log in as the user you want, then run:   sudo ./install.sh"
+    echo "Log in as the user you want, then run:   sudo bash install.sh"
     exit 1
 fi
 USER_HOME="$(getent passwd "$USER_NAME" | cut -d: -f6)"
