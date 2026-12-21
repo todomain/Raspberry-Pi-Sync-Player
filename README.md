@@ -1,5 +1,7 @@
 # syncplayer
 
+![Five screens playing one show, in sync](demo.gif)
+
 Plays one show on many screens at the same time. Each screen has its own
 Raspberry Pi. One Pi is the **host**. It starts the show and keeps all the
 other Pis in sync.
