@@ -7,7 +7,10 @@ other Pis in sync.
 Built and tested with 5 Raspberry Pi 5 and 5 portrait screens.
 
 **New here?** The easiest way to install is to let an AI agent do it for you.
-See way 3 under "Install".
+See way 1 under "Install".
+
+**Made with AI.** An AI agent wrote most of this tool. See "Made with AI" at
+the end before you use it.
 
 ## How the sync works (plain words)
 
@@ -67,15 +70,14 @@ see with your own eyes if the screens are in sync.
 ## Install
 
 Each Pi is installed on its own, with one command. There are three ways. All
-three do the same:
+three do the same. Way 1 is the one we recommend.
 
-1. **With a screen and a keyboard** connected to the Pi.
-2. **From your computer** over the network (SSH). No screen is needed for
-   the Pis.
-3. **Let an AI agent do it.** The agent uses way 2 for you.
-
-**We recommend way 3.** It is the easiest way for most people. You make the
-SD cards and look at the screens. The agent does the rest.
+1. **Let an AI agent do it (recommended).** This is the easiest way for most
+   people. You make the SD cards and look at the screens. The agent does the
+   rest.
+2. **From your computer** over the network (SSH). You run the commands
+   yourself. No screen is needed for the Pis.
+3. **With a screen and a keyboard** connected to the Pi.
 
 ### Step 1 for all three ways: make the SD cards
 
@@ -86,27 +88,45 @@ of the imager, set:
 - the Wi-Fi name and the password of your router,
 - a user name and a password. Use the same on all Pis.
 
-For way 2 and way 3, also turn on **SSH** (in the services settings of the
+For way 1 and way 2, also turn on **SSH** (in the services settings of the
 imager, with a password). And give each Pi its own name: `screen1`,
 `screen2`, and so on.
 
-### Way 1: with a screen and a keyboard
+### Way 1: let an AI agent do it (recommended)
 
-1. Put the card in the Pi and start it. Copy the `syncplayer` folder to the
-   Pi. A USB stick works. So does a network share.
-2. **Add the video.** Put the video of this screen in the folder, named by
-   screen number: `screen1.mp4` on the Pi for screen 1, `screen2.mp4` on the
-   Pi for screen 2, and so on. Use lower-case names. Keep only this one
-   video in the folder.
-3. **Run one command.** Open a terminal in the folder and run:
+An AI agent is a program on your computer that reads instructions and runs
+commands for you. Claude Code, Cursor and ZCode are examples. The agent does
+the steps of way 2 for you, so you do not need to read them.
 
-   ```bash
-   sudo bash install.sh
-   ```
+1. Make the SD cards as in step 1, with SSH on and a name for each Pi. Put
+   the cards in the Pis and start them.
+2. Open the agent in this folder, or give it the link to this repository.
+   Then write, for example:
 
-   The Pi with `screen1.mp4` becomes the host. All other Pis become slaves.
-   You do not need to answer any questions.
-   The install needs internet one time, to install the video player (mpv).
+   > Read README.md in this repository. Install syncplayer on my 5 Raspberry
+   > Pis. They are named screen1 to screen5. Start with the test videos.
+
+3. The agent asks you for the user name and the password of the Pis. Type
+   them only when it asks. Do not put the password in a file.
+4. **Look at the screens yourself.** Each one must show its screen number,
+   and all clocks must show the same time. An agent can make mistakes, like a
+   person can. If a screen stays black, see "If something is wrong".
+
+**Notes for an AI agent that does the install**
+
+- One Pi is one screen. The Pi named `screenN` gets the file `screenN.mp4`
+  (lower case, for example `screen3.mp4`). `screen1` is the host. All other
+  Pis follow it.
+- The folder on the Pi must hold exactly one `screenN.mp4`, next to
+  `install.sh`. If there is none, or more than one, the installer stops.
+- The install command is `sudo bash install.sh`, run from inside that
+  folder. It needs root. Without a terminal, use `sudo -S` and send the
+  password on the input.
+- The installer needs internet one time. It installs mpv and Python 3, and
+  it sets up the service `syncplayer`. The service starts at every power-on.
+- After the install, `systemctl is-active syncplayer` must print `active`.
+  The log is in `journalctl -u syncplayer -n 20`.
+- Never write the password of a Pi into a file.
 
 ### Way 2: from your computer (SSH)
 
@@ -153,42 +173,23 @@ yours. Open a terminal on your computer. Go to the folder that has the
 
 Do steps 2 to 5 for every Pi, each with its own name and its own video.
 
-### Way 3: let an AI agent do it (recommended)
+### Way 3: with a screen and a keyboard
 
-This is the easiest way for most people. An AI agent is a program on your
-computer that reads instructions and runs commands for you. Claude Code,
-Cursor and ZCode are examples. The agent does the steps of way 2 for you, so
-you do not need to read them.
+1. Put the card in the Pi and start it. Copy the `syncplayer` folder to the
+   Pi. A USB stick works. So does a network share.
+2. **Add the video.** Put the video of this screen in the folder, named by
+   screen number: `screen1.mp4` on the Pi for screen 1, `screen2.mp4` on the
+   Pi for screen 2, and so on. Use lower-case names. Keep only this one
+   video in the folder.
+3. **Run one command.** Open a terminal in the folder and run:
 
-1. Make the SD cards as in step 1, with SSH on and a name for each Pi. Put
-   the cards in the Pis and start them.
-2. Open the agent in this folder, or give it the link to this repository.
-   Then write, for example:
+   ```bash
+   sudo bash install.sh
+   ```
 
-   > Read README.md in this repository. Install syncplayer on my 5 Raspberry
-   > Pis. They are named screen1 to screen5. Start with the test videos.
-
-3. The agent asks you for the user name and the password of the Pis. Type
-   them only when it asks. Do not put the password in a file.
-4. **Look at the screens yourself.** Each one must show its screen number,
-   and all clocks must show the same time. An agent can make mistakes, like a
-   person can. If a screen stays black, see "If something is wrong".
-
-**Notes for an AI agent that does the install**
-
-- One Pi is one screen. The Pi named `screenN` gets the file `screenN.mp4`
-  (lower case, for example `screen3.mp4`). `screen1` is the host. All other
-  Pis follow it.
-- The folder on the Pi must hold exactly one `screenN.mp4`, next to
-  `install.sh`. If there is none, or more than one, the installer stops.
-- The install command is `sudo bash install.sh`, run from inside that
-  folder. It needs root. Without a terminal, use `sudo -S` and send the
-  password on the input.
-- The installer needs internet one time. It installs mpv and Python 3, and
-  it sets up the service `syncplayer`. The service starts at every power-on.
-- After the install, `systemctl is-active syncplayer` must print `active`.
-  The log is in `journalctl -u syncplayer -n 20`.
-- Never write the password of a Pi into a file.
+   The Pi with `screen1.mp4` becomes the host. All other Pis become slaves.
+   You do not need to answer any questions.
+   The install needs internet one time, to install the video player (mpv).
 
 ### Last step
 
@@ -296,6 +297,16 @@ long one.
 
 **Known limits.** Frame-exact sync between different screens is not possible
 with HDMI. Expect a difference of one or two frames.
+
+## Made with AI
+
+This tool was made with AI. An AI agent wrote most of the code, the installer,
+this README and the test videos. A person set the goals, reviewed the work
+and decided what goes in.
+
+The tests in the `tests` folder pass. They need no Pi. The latest changes were
+tested in the simulator only. So try the test videos on your own equipment
+before you use the tool for your show.
 
 ## License
 
